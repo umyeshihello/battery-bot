@@ -1,4 +1,4 @@
-# charge-bot
+# battery bot
 
 Replies "charge your phone" when a phone screenshot shows a battery at 20% or less.
 
