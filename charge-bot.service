@@ -1,0 +1,23 @@
+[Unit]
+Description=Discord charge-your-phone bot
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+[Service]
+User=main
+WorkingDirectory=/home/main/charge-bot
+EnvironmentFile=/home/main/charge-bot/.env
+ExecStart=/home/main/charge-bot/.venv/bin/python bot.py
+Restart=on-failure
+RestartSec=10
+MemoryMax=1500M
+CPUQuota=400%
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+[Install]
+WantedBy=multi-user.target
