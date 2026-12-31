@@ -238,7 +238,7 @@ def contrast(colour: np.ndarray[Any, np.dtype[np.float64]], around: Pixels) -> f
 
 
 def name(bgr: np.ndarray[Any, np.dtype[np.float64]]) -> str:
-    hue, saturation, value = cv2.cvtColor(np.uint8([[bgr]]), cv2.COLOR_BGR2HSV)[0, 0]  # type: ignore[call-overload]
+    hue, saturation, value = cv2.cvtColor(np.uint8([[bgr]]), cv2.COLOR_BGR2HSV)[0, 0]
     if saturation < 110 or value < 120:
         return "plain"
     if hue <= 10 or hue >= 165:
